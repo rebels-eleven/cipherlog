@@ -203,13 +203,14 @@ fn a_frozen_clock_still_gives_every_new_file_a_later_created_at() {
 fn collector_lines_go_through_scrub() {
     let dir = tmp_dir("cscrub");
     let (mut c, _) = config(&dir);
-    c.collectors = vec![Collector::new("acct", || Ok(vec!["user secret=abc".into()]))];
-    c.scrub = Some(Box::new(|s: &str| Ok(s.replace("secret=abc", "secret=<private>"))));
+    // Not hex: the first line of the text holds a random file id, which can contain "abc".
+    c.collectors = vec![Collector::new("acct", || Ok(vec!["user secret=xyz".into()]))];
+    c.scrub = Some(Box::new(|s: &str| Ok(s.replace("secret=xyz", "secret=<private>"))));
     let mut log = CipherLog::new(c);
     log.close();
     let t = text(&read(&dir, &files(&dir)[0]));
     assert!(t.contains(" device: acct · user secret=<private>\n"));
-    assert!(!t.contains("abc"));
+    assert!(!t.contains("xyz"));
 }
 
 #[test]
