@@ -4,6 +4,13 @@ All notable changes to this project. Versions follow [Semantic Versioning](https
 its own version (`cipherlog-v1`, see [SPEC.md](SPEC.md)). Tags have no `v` prefix (`0.1.0-alpha.1`), as Swift Package
 Manager and CocoaPods expect.
 
+## [Unreleased]
+
+### Added
+
+- CLI: building with `CIPHERLOG_EMBED_KEY=<absolute path of a key file>` puts the private key into the binary, and
+  `cipherlog open` then needs no `--key`. Release binaries and the Homebrew formula carry no key.
+
 ## [0.1.0-alpha.1] - 2026-11-26
 
 First alpha. The `cipherlog-v1` file format is fixed; the APIs may still change before `0.1.0`.

@@ -334,6 +334,20 @@ The report starts with `source not verified: anyone with the public key can make
 per file: key id, file id, platform, process, creation time, record count and whether the file was closed. After that
 come the lines of all files merged by time, with control characters, ANSI escapes and bidi characters removed.
 
+**A build that carries your key.** If `open` should not ask for the key each time (an agent or a script on your own
+machine), build the CLI with the private key inside:
+
+```sh
+build=$(mktemp -d)
+CIPHERLOG_EMBED_KEY="$PWD/mykey.json" cargo install --path cli --locked --root ~/.myapp-logs --target-dir "$build"
+rm -rf "$build"                                      # the build directory holds the key too
+~/.myapp-logs/bin/cipherlog open report.cipherlogs.txt   # no --key
+```
+
+`CIPHERLOG_EMBED_KEY` takes the absolute path of a key file. `--key` still works and adds keys, for rotation. This is
+convenience, not protection: whoever gets the binary can pull the key out of it and read every log written to it. Treat
+the binary like the key file itself: never commit, publish or send it.
+
 **The test key.** `vectors/test-key.json` is a test key whose private half is public in this repository. The tests,
 samples and example apps use it. Anyone can read logs written to it, so never ship it. When a release build starts with
 it, the libraries write a warning to the system log and to `diagnostics` (iOS: built without `DEBUG`; Android: not

@@ -13,7 +13,18 @@ use std::os::unix::fs::OpenOptionsExt;
 use std::process::{Command, Stdio};
 use zeroize::{Zeroize, Zeroizing};
 
+/// The private key this binary was built with (`CIPHERLOG_EMBED_KEY`, see build.rs), as the text of its key file.
+#[cfg(embedded_key)]
+pub const BUILT_IN_KEY: Option<&str> = Some(include_str!(env!("CIPHERLOG_EMBEDDED_KEY_FILE")));
+#[cfg(not(embedded_key))]
+pub const BUILT_IN_KEY: Option<&str> = None;
+
+const BUILT_IN_NOTE: &str = "
+This build carries a private key: `open` needs no --key. Do not share this binary.
+";
+
 pub fn usage() -> String {
+    let note = if BUILT_IN_KEY.is_some() { BUILT_IN_NOTE } else { "" };
     format!(
         "cipherlog {VERSION}
 
@@ -21,7 +32,7 @@ pub fn usage() -> String {
   cipherlog keyid <public key: cipherlog-pub-v1:… or 64 hex>
   cipherlog open <files or bundles (.cipherlog, .cipherlogs, .cipherlogs.txt)...> --key <file | op://vault/item/field> [--key …] [--out <file>]
   cipherlog write --pub <public key> --out <file> [--process-name <name>] [--process <u8>] [--platform <u8>]
-"
+{note}"
     )
 }
 
@@ -438,18 +449,24 @@ fn basename(p: &str) -> &str {
     t.rsplit('/').next().unwrap_or(t)
 }
 
-fn open(args: &[String], out: &mut dyn Write) -> Result<i32, CliError> {
+/// `cipherlog open`. `built_in` is a private key this build carries (key file text); `--key` adds more keys to it.
+pub fn open(args: &[String], out: &mut dyn Write, built_in: Option<&str>) -> Result<i32, CliError> {
     let p = parse_args(args, &["key", "out"], true)?;
     if p.positionals.is_empty() {
         return usage_err("open needs at least one file");
     }
-    let key_specs = p.values.get("key").cloned().unwrap_or_default();
-    if key_specs.is_empty() {
+    let mut private_keys = Vec::new();
+    if let Some(text) = built_in {
+        private_keys.push(private_key_from_text(text, "the built-in key").map_err(CliError::Usage)?);
+    }
+    for k in p.values.get("key").into_iter().flatten() {
+        private_keys.push(load_key(k)?);
+    }
+    if private_keys.is_empty() {
         return usage_err("open needs --key");
     }
     let mut keys: KeyRing = HashMap::new();
-    for k in &key_specs {
-        let private = load_key(k)?;
+    for private in private_keys {
         let public = public_key_from_private(&private).map_err(|e| CliError::Other(e.0))?;
         keys.insert(hex(&key_id_of(&public)), private);
     }
@@ -588,7 +605,7 @@ pub fn main(argv: &[String]) -> i32 {
                 })
             }
         }
-        Some("open") => open(rest, &mut stdout),
+        Some("open") => open(rest, &mut stdout, BUILT_IN_KEY),
         Some("write") => write_cmd(rest),
         Some("--version") => {
             let _ = writeln!(stdout, "{VERSION}");

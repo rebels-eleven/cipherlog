@@ -426,3 +426,16 @@ fn open_with_the_frozen_samples_matches_the_retired_typescript_cli() {
     assert_eq!(rs.code, 0, "{}", rs.err);
     assert_eq!(rs.out, fs::read_to_string(vectors().join("cli-open.expected.txt")).unwrap(), "report differs from the frozen one");
 }
+
+#[test]
+fn open_with_a_built_in_key() {
+    let dir = tmp_dir("built-in");
+    let (log, report) = (p(&dir, "a.cipherlog"), p(&dir, "report.txt"));
+    fs::write(&log, file_of(&["opened without --key"])).unwrap();
+    let args = [log, "--out".to_string(), report.clone()];
+    let r = cipherlog::cli::open(&args, &mut Vec::new(), None);
+    assert!(matches!(r, Err(cipherlog::cli::CliError::Usage(m)) if m == "open needs --key"));
+    let built_in = fs::read_to_string(keyfile()).unwrap();
+    assert_eq!(cipherlog::cli::open(&args, &mut Vec::new(), Some(&built_in)).unwrap(), 0);
+    assert!(fs::read_to_string(&report).unwrap().contains("opened without --key"));
+}
