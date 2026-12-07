@@ -236,7 +236,7 @@ fn inflate_of_a_bomb_under_a_small_cap_names_the_cap_given() {
 
 #[test]
 fn version_matches_the_other_implementations() {
-    assert_eq!(VERSION, "0.1.0-alpha.1");
+    assert_eq!(VERSION, "0.1.0-alpha.2");
     let pkg = root().join("cli").join("package.json");
     if let Ok(t) = std::fs::read_to_string(pkg) {
         let v: serde_json::Value = serde_json::from_str(&t).unwrap();

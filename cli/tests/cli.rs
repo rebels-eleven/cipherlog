@@ -77,14 +77,14 @@ fn keyid() {
 fn help_version_and_usage_errors() {
     let r = run(&[]);
     assert_eq!(r.code, 2);
-    assert!(r.out.starts_with("cipherlog 0.1.0-alpha.1\n"));
+    assert!(r.out.starts_with("cipherlog 0.1.0-alpha.2\n"));
     assert_eq!(run(&["help"]).code, 0);
     assert_eq!(run(&["--help"]).code, 0);
     assert_eq!(run(&["-h"]).code, 0);
-    assert_eq!(run(&["--version"]).out, "0.1.0-alpha.1\n");
+    assert_eq!(run(&["--version"]).out, "0.1.0-alpha.2\n");
     let r = run(&["frob"]);
     assert_eq!(r.code, 2);
-    assert!(r.err.starts_with("cipherlog: unknown command frob\n\ncipherlog 0.1.0-alpha.1"));
+    assert!(r.err.starts_with("cipherlog: unknown command frob\n\ncipherlog 0.1.0-alpha.2"));
     let r = run(&["open", "x", "--key", "k", "--bogus", "1"]);
     assert_eq!(r.code, 2);
     assert!(r.err.contains("Unknown option '--bogus'"), "{}", r.err);

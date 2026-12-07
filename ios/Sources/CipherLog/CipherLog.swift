@@ -15,7 +15,7 @@ import os
 /// Sendable: all mutable state below is touched only on `queue` (a serial queue); `onFlag` is guarded by its own
 /// unfair lock; `config` is immutable.
 public final class CipherLog: @unchecked Sendable {
-    public static let version = "0.1.0-alpha.1"
+    public static let version = "0.1.0-alpha.2"
 
     public struct Config: Sendable {
         /// Directory for this app's log files; may be an App Group container shared by several processes.

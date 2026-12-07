@@ -4,7 +4,7 @@ All notable changes to this project. Versions follow [Semantic Versioning](https
 its own version (`cipherlog-v1`, see [SPEC.md](SPEC.md)). Tags have no `v` prefix (`0.1.0-alpha.1`), as Swift Package
 Manager and CocoaPods expect.
 
-## [Unreleased]
+## [0.1.0-alpha.2] - Unreleased
 
 ### Added
 

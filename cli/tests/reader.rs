@@ -348,7 +348,7 @@ fn report_layout_and_merge_across_inputs() {
     assert!(lines[1].starts_with("a.cipherlog · keyId dacb47e7a1ba0cf1 · file "));
     assert!(lines[1].ends_with(" · platform 3 (JVM) · process 1 · created 2026-11-18T11:06:40.000Z · 3 records: closed"), "{}", lines[1]);
     assert_eq!(lines[2], "");
-    assert!(lines[3].starts_with("2026-11-18T11:06:40.000Z I t device: cipherlog 0.1.0-alpha.1 · file "), "{}", lines[3]);
+    assert!(lines[3].starts_with("2026-11-18T11:06:40.000Z I t device: cipherlog 0.1.0-alpha.2 · file "), "{}", lines[3]);
     assert!(text.ends_with(" W t net: one\n"));
     let (none, any) = open_report(&[Input { name: "x".into(), bytes: b"nope".to_vec() }], &key_ring(), &[], None);
     assert!(!any);

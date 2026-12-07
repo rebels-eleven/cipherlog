@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'CipherLog'
-  s.version          = '0.1.0-alpha.1'
+  s.version          = '0.1.0-alpha.2'
   s.summary          = 'App logs written to files encrypted at write time to the developer\'s public key.'
   s.description      = <<-DESC
     CipherLog writes your app's log lines to files on the device and encrypts them as it writes, to your

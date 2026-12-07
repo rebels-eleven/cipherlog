@@ -97,7 +97,7 @@ fn device_block_collectors_one_failing_scrub_file_name() {
     assert_eq!(id, &hex(&r.header.as_ref().unwrap().file_id)[..8]);
     let t = text(&r);
     let lines: Vec<&str> = t.split('\n').collect();
-    assert_eq!(lines[0], format!("2026-11-18T11:06:40.000Z I app device: cipherlog 0.1.0-alpha.1 · file {id} · platform 3 · process 1"));
+    assert_eq!(lines[0], format!("2026-11-18T11:06:40.000Z I app device: cipherlog 0.1.0-alpha.2 · file {id} · platform 3 · process 1"));
     assert!(lines[1].ends_with(" I app device: phone · TestPhone1,1 · TestOS 1.0"));
     assert!(lines[2].ends_with(" I app device: app · failed ThrowsError"));
     assert!(lines[3].ends_with(" I app device: after · still here"));
