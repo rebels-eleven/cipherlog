@@ -33,7 +33,7 @@ mail, and you open it on your computer with the private key.
   The only dependency is Tink.
 - CLI `cipherlog`, written in Rust: creates keys (to a file or into 1Password) and opens logs.
 
-Version `0.1.0-alpha.1`. The file format is fixed as `cipherlog-v1`; the APIs may still change before `0.1.0`.
+Version `0.1.0-alpha.2`. The file format is fixed as `cipherlog-v1`; the APIs may still change before `0.1.0`.
 
 ## How it works
 
@@ -87,10 +87,10 @@ What it does **not** protect:
 iOS 17+ and macOS 14+. The only frameworks it uses are CryptoKit and the system zlib.
 
 **Swift Package Manager.** In Xcode use File > Add Package Dependencies, URL `https://github.com/rebels-eleven/cipherlog`,
-rule "Exact Version" `0.1.0-alpha.1`. In `Package.swift`:
+rule "Exact Version" `0.1.0-alpha.2`. In `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/rebels-eleven/cipherlog", exact: "0.1.0-alpha.1"),
+.package(url: "https://github.com/rebels-eleven/cipherlog", exact: "0.1.0-alpha.2"),
 // target dependency: .product(name: "CipherLog", package: "cipherlog")
 ```
 
@@ -100,7 +100,8 @@ rule "Exact Version" `0.1.0-alpha.1`. In `Package.swift`:
 pod 'CipherLog', '0.1.0-alpha.1'
 ```
 
-CocoaPods trunk becomes read-only on 2 December 2026. Versions after that are published for Swift Package Manager only.
+CocoaPods trunk is read-only since 2 December 2026, so `0.1.0-alpha.1` is the last version there. Later versions are
+published for Swift Package Manager only.
 
 **Integration**, once per process (the app and each extension):
 
@@ -168,7 +169,7 @@ library: a minified release needs nothing extra.
 
 ```kotlin
 dependencies {
-    implementation("com.rebels11:cipherlog:0.1.0-alpha.1")
+    implementation("com.rebels11:cipherlog:0.1.0-alpha.2")
 }
 ```
 

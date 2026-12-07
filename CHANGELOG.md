@@ -4,7 +4,10 @@ All notable changes to this project. Versions follow [Semantic Versioning](https
 its own version (`cipherlog-v1`, see [SPEC.md](SPEC.md)). Tags have no `v` prefix (`0.1.0-alpha.1`), as Swift Package
 Manager and CocoaPods expect.
 
-## [0.1.0-alpha.2] - Unreleased
+## [0.1.0-alpha.2] - 2026-12-07
+
+The Swift and Android libraries are unchanged apart from the version number. This version is not on CocoaPods, whose
+trunk is read-only since 2 December 2026: use Swift Package Manager.
 
 ### Added
 
@@ -59,4 +62,5 @@ First alpha. The `cipherlog-v1` file format is fixed; the APIs may still change 
 - CocoaPods trunk becomes read-only on 2 December 2026. Versions after that are published for Swift Package Manager
   only.
 
+[0.1.0-alpha.2]: https://github.com/rebels-eleven/cipherlog/releases/tag/0.1.0-alpha.2
 [0.1.0-alpha.1]: https://github.com/rebels-eleven/cipherlog/releases/tag/0.1.0-alpha.1
