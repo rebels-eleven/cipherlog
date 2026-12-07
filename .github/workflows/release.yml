@@ -142,7 +142,7 @@ jobs:
         run: cargo build --release --locked --target "$TARGET"
       - name: Smoke test
         if: matrix.native
-        run: test "$(cli/target/$TARGET/release/cipherlog --version)" = "$VERSION"
+        run: test "$("cli/target/$TARGET/release/cipherlog" --version)" = "$VERSION"
       - name: Package with a SHA-256 file
         run: |
           name="cipherlog-$VERSION-$TARGET"
