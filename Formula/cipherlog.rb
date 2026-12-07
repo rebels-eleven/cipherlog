@@ -6,28 +6,28 @@
 class Cipherlog < Formula
   desc "Create keys for and open cipherlog encrypted app logs"
   homepage "https://github.com/rebels-eleven/cipherlog"
-  version "0.1.0-alpha.1"
+  version "0.1.0-alpha.2"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/rebels-eleven/cipherlog/releases/download/0.1.0-alpha.1/cipherlog-0.1.0-alpha.1-aarch64-apple-darwin.tar.gz"
-      sha256 "167da12d70a6d18153335f879261eff5d205c245aa6146bd732629f6784d6e4f" # aarch64-apple-darwin
+      url "https://github.com/rebels-eleven/cipherlog/releases/download/0.1.0-alpha.2/cipherlog-0.1.0-alpha.2-aarch64-apple-darwin.tar.gz"
+      sha256 "b9154a0dfbcfd0e91dfc19aab44f9d700a8d9e49d7e5745f4054fa51eacfcc66" # aarch64-apple-darwin
     end
     on_intel do
-      url "https://github.com/rebels-eleven/cipherlog/releases/download/0.1.0-alpha.1/cipherlog-0.1.0-alpha.1-x86_64-apple-darwin.tar.gz"
-      sha256 "58dab0f9b3af5dfb7ad6849c018deed07bac853540d0d45dd44a0cf437ef9986" # x86_64-apple-darwin
+      url "https://github.com/rebels-eleven/cipherlog/releases/download/0.1.0-alpha.2/cipherlog-0.1.0-alpha.2-x86_64-apple-darwin.tar.gz"
+      sha256 "f9c6ff55a90698efe4d444d1cd4d757611c8337fd2a36a534446ceb1bc29f42a" # x86_64-apple-darwin
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/rebels-eleven/cipherlog/releases/download/0.1.0-alpha.1/cipherlog-0.1.0-alpha.1-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "419a843be59634d2ea764cea1df086af028e38d1f7a63aa77984117baa5d63e8" # aarch64-unknown-linux-gnu
+      url "https://github.com/rebels-eleven/cipherlog/releases/download/0.1.0-alpha.2/cipherlog-0.1.0-alpha.2-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "312c3ad2558990536c534043264fbf8d74b5b9a3807daa831b9c643475cec2eb" # aarch64-unknown-linux-gnu
     end
     on_intel do
-      url "https://github.com/rebels-eleven/cipherlog/releases/download/0.1.0-alpha.1/cipherlog-0.1.0-alpha.1-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "7fbe1ceae779cf4c3368115562f16dbf62edc5dc24a965a0978627fcac668490" # x86_64-unknown-linux-gnu
+      url "https://github.com/rebels-eleven/cipherlog/releases/download/0.1.0-alpha.2/cipherlog-0.1.0-alpha.2-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "9fe20dec895e159d173d50ed612505f8d6271e0b5f928de35f75b9460d53892c" # x86_64-unknown-linux-gnu
     end
   end
 
